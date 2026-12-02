@@ -1,7 +1,7 @@
 [versions]
 minecraft = "1.21.11_unobfuscated"
 fabric-loader = "0.20.1"
-soulfire = "2.10.1"
+soulfire = "2.11.0"
 
 [plugins]
 
