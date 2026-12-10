@@ -114,6 +114,8 @@ dependencies {
     implementation(libs.fabric.loader)
 
     implementation(libs.soulfire.mod)
+    // SoulFire provides these at runtime, but its published POM does not list them
+    compileOnly(libs.lambdaevents)
 
     // For code generation
     compileOnly(libs.lombok)
