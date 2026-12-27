@@ -22,8 +22,7 @@ Clone this repository or your fork, then run:
 ```
 
 On Windows, use `gradlew.bat` for Gradle commands.
-The remapped plugin JAR appears under `build/libs/`.
-Use `./gradlew remapJar` for the Fabric-ready artifact.
+Use the plugin JAR in `build/libs/`. Minecraft 26.3 uses official names, so the `jar` task produces the installable artifact.
 This plugin is not a standalone Minecraft client. The build intentionally removes Loom run configurations.
 
 ## Source layout and compatibility
@@ -48,7 +47,12 @@ Run `./gradlew spotlessApply` before submission and review its diff.
 Keep license notices consistent with the material you change.
 
 Run `./gradlew build test spotlessCheck` before submission.
-The example currently has no dedicated test suite. The Gradle test task does not replace a plugin load check.
+The tests compare the plugin and SoulFire JAR manifests, register the packaged extension on the SoulFire
+event bus and check the settings a client receives. A mismatched Minecraft or Fabric Loader version fails the build.
+
+Follow the [load check](README.md#build-and-load-the-example) in a clean data directory before changing the version pins.
+To check the CLI, put the same plugin in the test CLI's `minecraft/mods/` directory and pass `--generate-flags`
+to the matching SoulFire CLI. Verify that both flags in the README appear with the expected defaults.
 For changed behavior, add focused tests where practical and run the JAR on a local SoulFire instance.
 Verify that the extension loads, its settings appear, and the changed behavior works on an owned test server.
 Include startup logs without credentials and describe any manual checks that you could not run.

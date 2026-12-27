@@ -1,7 +1,7 @@
 [versions]
 minecraft = "26.3"
 fabric-loader = "0.20.1"
-soulfire = "2.11.1"
+soulfire = "2.11.0"
 
 [plugins]
 
@@ -9,7 +9,12 @@ soulfire = "2.11.1"
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 soulfire-mod = {module = "com.soulfiremc:mod", version.ref = "soulfire" }
+soulfire-proto = { module = "com.soulfiremc:proto", version.ref = "soulfire" }
+protobuf = "com.google.protobuf:protobuf-java:4.36.2"
+junit = "org.junit.jupiter:junit-jupiter:6.1.3"
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 lambdaevents = "net.lenni0451:LambdaEvents:2.4.2"
+reflect = "net.lenni0451:Reflect:1.6.4"
 lombok = "org.projectlombok:lombok:1.18.48"
 
 [bundles]

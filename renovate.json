@@ -1,6 +1,6 @@
 {
   "extends": [
-    "config:base",
+    "config:recommended",
     "group:allNonMajor",
     ":semanticCommits"
   ],
@@ -27,6 +27,18 @@
         "org.openrewrite:plugin"
       ],
       "allowedVersions": "!/^7\\.(40|41)\\.0$/"
+    },
+    {
+      "description": "Verify the server release, Minecraft and Fabric Loader together before updating the example.",
+      "matchPackageNames": [
+        "com.soulfiremc:mod",
+        "com.soulfiremc:proto",
+        "com.mojang:minecraft",
+        "net.fabricmc:fabric-loader"
+      ],
+      "groupName": "SoulFire runtime",
+      "separateMajorMinor": false,
+      "automerge": false
     }
   ]
 }

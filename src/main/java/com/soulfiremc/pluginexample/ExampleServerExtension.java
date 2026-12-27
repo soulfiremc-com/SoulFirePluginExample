@@ -34,13 +34,13 @@ import net.lenni0451.lambdaevents.EventHandler;
 
 @Slf4j
 public class ExampleServerExtension extends ExternalPlugin {
-    protected ExampleServerExtension() {
+    ExampleServerExtension(String version, String license) {
         super(new PluginInfo(
-            "soulfire-plugin-example",
-            "SoulFire Plugin Example",
+            Main.MOD_ID,
+            version,
             "An example plugin for SoulFire Server",
             "AlexProgrammerDE",
-            "1.0.0",
+            license,
             "https://soulfiremc.com"
         ));
     }

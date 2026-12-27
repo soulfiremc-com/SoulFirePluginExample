@@ -4,7 +4,6 @@ plugins {
     `java-library`
     `maven-publish`
     id("sf.license-conventions")
-    id("net.kyori.indra.git")
     id("net.ltgt.errorprone")
     id("com.github.spotbugs")
     id("org.openrewrite.rewrite")
@@ -21,7 +20,7 @@ rewrite {
 }
 
 spotbugs {
-    ignoreFailures = true
+    excludeFilter = file("config/spotbugs-exclude.xml")
 }
 
 dependencies {
@@ -34,19 +33,6 @@ dependencies {
 }
 
 tasks {
-    // Variable replacements
-    processResources {
-        filesMatching(listOf("fabric.mod.json")) {
-            expand(
-                mapOf(
-                    "version" to project.version,
-                    "description" to project.description,
-                    "commit" to (indraGit.commit().orNull?.name ?: "unknown"),
-                    "branch" to (indraGit.branchName().orNull ?: "unknown"),
-                )
-            )
-        }
-    }
     compileJava {
         options.errorprone {
             disableWarningsInGeneratedCode = true

@@ -4,7 +4,7 @@ plugins {
 
 spotless {
     java {
-        target("**/com/soulfiremc/**")
+        target("src/*/java/**/*.java")
 
         trimTrailingWhitespace()
         leadingTabsToSpaces(2)

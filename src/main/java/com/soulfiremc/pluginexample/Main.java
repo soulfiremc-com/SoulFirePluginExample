@@ -19,10 +19,17 @@ package com.soulfiremc.pluginexample;
 
 import com.soulfiremc.server.api.SoulFireAPI;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 
 public final class Main implements ModInitializer {
+    static final String MOD_ID = "soulfire-plugin-example";
+
     @Override
     public void onInitialize() {
-        SoulFireAPI.loadPlugin(new ExampleServerExtension());
+        var metadata = FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow().getMetadata();
+        SoulFireAPI.loadPlugin(new ExampleServerExtension(
+            metadata.getVersion().getFriendlyString(),
+            String.join(", ", metadata.getLicense())
+        ));
     }
 }

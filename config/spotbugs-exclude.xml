@@ -1,0 +1,8 @@
+<FindBugsFilter>
+    <!-- Fabric injects this method into LocalPlayer. At runtime, this is the target player. -->
+    <Match>
+        <Class name="com.soulfiremc.pluginexample.mixin.EntityEffectStateMixin"/>
+        <Method name="localPlayerTick"/>
+        <Bug pattern="BC_IMPOSSIBLE_CAST"/>
+    </Match>
+</FindBugsFilter>

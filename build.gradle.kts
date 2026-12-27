@@ -108,6 +108,18 @@ loom {
     }
 }
 
+tasks.processResources {
+    val metadata = mapOf(
+        "version" to project.version,
+        "description" to project.description,
+        "minecraft" to libs.versions.minecraft.get(),
+    )
+    inputs.properties(metadata)
+    filesMatching("fabric.mod.json") {
+        expand(metadata)
+    }
+}
+
 // libs are declared in gradle/libs.versions.toml
 dependencies {
     minecraft(libs.minecraft)
@@ -120,4 +132,17 @@ dependencies {
     // For code generation
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
+
+    testImplementation(libs.junit)
+    testRuntimeOnly(libs.junit.launcher)
+    testImplementation(libs.lambdaevents)
+    testRuntimeOnly(libs.reflect)
+    testImplementation(libs.soulfire.proto) { isTransitive = false }
+    testImplementation(libs.protobuf)
+}
+
+// Exercise the distributable plugin, including its processed metadata.
+tasks.test {
+    workingDir(layout.buildDirectory)
+    classpath = files(sourceSets.test.get().output, tasks.jar, configurations.testRuntimeClasspath)
 }
